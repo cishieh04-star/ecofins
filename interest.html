@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.SPEAK_CONFIG = { helpButton: false, english: true, voice: 'google', audio: 'audio/interest/' };</script>
+<script src="https://cishieh04-star.github.io/math-elementary6-1/speak.js"></script>
+<title>看懂利息：補償對方「放棄花錢」的代價</title>
+<meta property="og:title" content="看懂利息：補償對方「放棄花錢」的代價">
+<meta property="og:description" content="理財小知識｜不懂財經也能看懂：借錢為什麼要多付一筆錢？">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4fafa; --paper:#ffffff; --ink:#22313a; --muted:#5e6f78;
+  --teal:#1f6f78; --teal-l:#e2f3f4; --sky:#d5ecf6; --coral:#e2674f; --coral-l:#fde9e3;
+  --gold:#f2b84b; --gold-l:#fff4dc; --green:#3c8c5a; --green-l:#e4f4e8; --line:#dcebec;
+  --fs:21px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:var(--fs);line-height:1.9;padding-bottom:240px}
+h1,h2,h3{font-family:"Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;line-height:1.4}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+b{color:#0f4f57}
+
+/* 封面 */
+.cover{background:linear-gradient(170deg,#fff6e3 0%,#e6f2f7 55%,#d3e6f0 100%);padding:40px 0 80px;text-align:center;overflow:hidden}
+.badge{display:inline-block;background:#fff;border:2px solid var(--teal);color:var(--teal);border-radius:40px;
+  padding:4px 20px;font-size:.82em;font-weight:700;letter-spacing:.12em}
+.cover h1{font-size:2.05em;font-weight:900;color:#17525a;margin:18px 0 6px;letter-spacing:.03em}
+.cover h1 em{font-style:normal;color:var(--coral)}
+.cover .sub{font-size:1.05em;color:#3f5660;margin:6px auto 10px;max-width:640px}
+.cover svg{width:100%;max-width:620px;height:auto;display:block;margin:6px auto 4px}
+.bless{margin:18px auto 4px;max-width:560px}
+.bless-short{display:inline-block;background:linear-gradient(90deg,#f2b84b,#f7cf7a);color:#4a3307;font-weight:700;
+  border-radius:40px;padding:6px 26px;font-size:1.05em;letter-spacing:.12em;box-shadow:0 4px 12px rgba(242,184,75,.35)}
+.bless-verse{margin:14px auto 0;background:rgba(255,255,255,.75);border:1.5px solid #ecd39b;border-radius:20px;
+  padding:14px 18px;font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:1.08em;line-height:1.8;color:#3a2f22}
+.bless-verse .ref{display:block;font-family:"Noto Sans TC",sans-serif;font-size:.78em;color:#a8740f;letter-spacing:.15em;margin-top:4px}
+@media(max-width:520px){.cover h1{font-size:1.5em}.cover .sub{font-size:.95em}.bless-short{font-size:.95em;padding:6px 18px}}
+.bigbtn{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;border:none;border-radius:44px;
+  padding:16px 34px;font-size:1.1em;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(226,103,79,.35)}
+.bigbtn:active{transform:scale(.97)}
+
+/* 使用說明 */
+.guide{background:var(--paper);border-radius:24px;margin:-48px auto 0;position:relative;z-index:2;
+  padding:26px 24px;box-shadow:0 12px 32px rgba(20,70,80,.12);border-top:7px solid var(--gold)}
+.guide h2{margin:0 0 10px;font-size:1.35em;color:#9a6a0c}
+.guide ol{margin:0;padding:0;list-style:none;counter-reset:g}
+.guide li{counter-increment:g;position:relative;padding:10px 0 10px 54px;border-bottom:1px dashed var(--line)}
+.guide li:last-child{border-bottom:none}
+.guide li::before{content:counter(g);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:50%;
+  background:var(--gold);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.key{display:inline-block;background:var(--gold-l);border:1px solid #ecd39b;border-radius:8px;padding:0 8px;font-weight:700;white-space:nowrap}
+
+/* 目錄 */
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:28px 0 6px}
+.toc a{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border-radius:16px;
+  padding:14px 16px;border:1px solid var(--line);font-weight:500;line-height:1.5}
+.toc a b{display:block;color:var(--coral);font-size:.78em;letter-spacing:.12em}
+
+/* 章節 */
+section.chap{background:var(--paper);border-radius:26px;padding:30px 24px;margin:32px 0;box-shadow:0 4px 20px rgba(20,70,80,.06)}
+.chap-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;
+  border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.chap-no{color:var(--coral);font-weight:700;letter-spacing:.2em;font-size:.8em}
+.chap h2{margin:2px 0 0;font-size:1.55em;color:var(--teal)}
+.listen{background:var(--teal-l);color:var(--teal);border:2px solid var(--teal);border-radius:30px;padding:8px 18px;
+  font-size:.85em;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.listen:active{transform:scale(.96)}
+h3{font-size:1.22em;margin:26px 0 8px;display:flex;align-items:center;gap:10px;color:#1c3b44}
+h3 .dot{width:12px;height:12px;border-radius:50%;background:var(--coral);flex:none}
+.rd{cursor:pointer}
+p.rd{margin:8px 0}
+.fig{background:linear-gradient(180deg,#f7fcfd,#eef7f8);border-radius:20px;padding:12px;margin:14px 0;border:1px solid var(--line)}
+.fig svg{width:100%;height:auto;display:block}
+.cap{text-align:center;font-size:.8em;color:var(--muted);margin-top:4px}
+.card{border-radius:18px;padding:16px 18px;margin:14px 0;border:1px solid var(--line);background:#fbfefe}
+.card.good{background:var(--green-l);border-color:#bfe2c9}
+.card.warn{background:var(--coral-l);border-color:#f4c7ba}
+.card.tip{background:var(--gold-l);border-color:#f0dcaa}
+.card h4{margin:0 0 4px;font-size:1.05em;display:flex;gap:8px;align-items:center}
+.stat{display:flex;align-items:center;gap:18px;border-radius:18px;padding:16px 20px;margin:12px 0;
+  background:linear-gradient(90deg,var(--teal-l),#fff)}
+.stat .n{font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:2.3em;font-weight:900;color:var(--teal);line-height:1;white-space:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.three{grid-template-columns:1fr}}
+.three .card{margin:0}
+.three.two{grid-template-columns:1fr 1fr}
+@media(max-width:640px){.three.two{grid-template-columns:1fr}}
+.three .card.best{border:2.5px solid var(--green);background:var(--green-l)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 56px;margin:8px 0;background:var(--teal-l);border-radius:14px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:34px;height:34px;border-radius:50%;
+  background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mine{border:2px solid #f1d3c9;border-radius:22px;padding:18px;margin:22px 0;background:#fffaf8}
+.mine-tag{display:inline-block;background:var(--coral);color:#fff;font-weight:700;border-radius:10px;padding:2px 12px;font-size:.8em;letter-spacing:.1em}
+.mine h3{margin-top:8px}
+.note{font-size:.85em;color:var(--muted)}
+.end{background:#eef6f7;text-align:center;border-radius:18px;padding:18px;margin-top:26px;font-size:.92em}
+
+/* 播放列 */
+.player{position:fixed;left:0;right:0;bottom:0;background:rgba(23,50,58,.97);color:#fff;z-index:50;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 22px rgba(0,0,0,.22)}
+.player .row{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.pbtn{background:#36565f;color:#fff;border:none;border-radius:12px;padding:11px 14px;font-size:17px;font-weight:700;
+  cursor:pointer;font-family:inherit;min-width:76px}
+.pbtn.main{background:var(--gold);color:#2a2a2a}
+.pbtn:disabled{opacity:.4}
+.speed{display:flex;align-items:center;gap:6px;font-size:16px}
+.speed input{width:110px;accent-color:var(--gold)}
+.player select{font-size:16px;padding:6px 8px;border-radius:10px;border:none;max-width:200px;font-family:inherit}
+.status{text-align:center;font-size:14px;opacity:.8;margin:4px auto 0;max-width:860px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 聲音問題解決 */
+.sos{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#fff1d6,#ffe3d8);border:2.5px solid var(--coral);
+  border-radius:20px;padding:16px 18px;margin:22px 0 0;cursor:pointer;font-family:inherit;font-size:1em;width:100%;text-align:left;color:var(--ink)}
+.sos .ic{font-size:2em;line-height:1}
+.sos b{color:#b4432c;font-size:1.1em;display:block}
+.sos small{color:#6a4a3a}
+.sbar{display:none;position:sticky;top:0;z-index:60;background:#b4432c;color:#fff;padding:12px 14px;text-align:center;font-size:.95em;line-height:1.6}
+.sbar a,.sbar button{display:inline-block;margin:6px 4px 0;background:#fff;color:#b4432c;border:none;border-radius:30px;padding:8px 18px;
+  font-weight:700;text-decoration:none;font-size:1em;font-family:inherit;cursor:pointer}
+.pbtn.help{background:var(--coral)}
+.modal{display:none;position:fixed;inset:0;background:rgba(20,40,46,.6);z-index:100;overflow-y:auto;padding:20px 12px 40px}
+.modal.show{display:block}
+.mbox{background:#fff;border-radius:24px;max-width:640px;margin:0 auto;padding:22px 20px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mbox h2{margin:0 0 6px;color:#b4432c;font-size:1.4em}
+.mbox h3{margin:18px 0 6px;font-size:1.1em;color:var(--teal)}
+.mbox ol{margin:6px 0;padding-left:1.4em}
+.mbox li{margin:6px 0}
+.mbox .hl{background:var(--gold-l);border-radius:14px;padding:10px 14px;margin:8px 0}
+.mbox .close{display:block;width:100%;margin-top:18px;background:var(--teal);color:#fff;border:none;border-radius:16px;padding:14px;
+  font-size:1.05em;font-weight:700;font-family:inherit;cursor:pointer}
+.mbox .tag{display:inline-block;background:var(--coral);color:#fff;border-radius:8px;padding:0 8px;font-size:.75em;margin-left:6px;vertical-align:middle}
+
+.cover h1{margin-top:22px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media(max-width:640px){.cmp{grid-template-columns:1fr}}
+.cmp .col{border-radius:20px;padding:16px 18px;border:2px solid}
+.cmp .lcr{background:var(--green-l);border-color:#9fd1af}
+.cmp .nsfr{background:#e6f0fa;border-color:#a9c8e6}
+.cmp .hd{font-size:.85em;font-weight:700;color:var(--muted);letter-spacing:.1em}
+.cmp .nm{font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:1.25em;font-weight:900;margin:2px 0 8px}
+.cmp .lcr .nm{color:#2c6b44}.cmp .nsfr .nm{color:#2b6fa8}
+.cmp .row2{display:flex;gap:10px;padding:6px 0;border-top:1px dashed rgba(0,0,0,.12);line-height:1.6}
+.cmp .row2 span{flex:none;width:4.6em;color:var(--muted);font-size:.88em;padding-top:2px}
+.cmp .row2 b{color:var(--ink);font-weight:700}
+.formula{background:#17323a;color:#fff;border-radius:20px;padding:20px 18px;margin:14px 0;text-align:center}
+.formula .f{font-size:1.12em;font-weight:700;line-height:2}
+.formula .num{display:inline-block;background:#3c8c5a;border-radius:10px;padding:0 10px;margin:2px 0}
+.formula .den{display:inline-block;background:#e2674f;border-radius:10px;padding:0 10px;margin:2px 0}
+.formula.blue .num{background:#2b6fa8}
+.formula .pass{margin-top:8px;color:var(--gold);font-weight:700}
+.summary{background:linear-gradient(135deg,#fff4dc,#e3f4f6);border:2.5px solid var(--gold);border-radius:24px;padding:20px 22px;margin:26px 0 0;font-size:1.08em}
+.summary .tt{font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:1.25em;font-weight:900;color:#9a6a0c}
+.summary p{margin:8px 0}
+
+.series{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
+.series a{font-size:.9em;padding:6px 14px;border-radius:999px;border:2px solid var(--teal);color:var(--teal);text-decoration:none;font-weight:700;background:#fff}
+.series a.on{background:var(--teal);color:#fff}
+.nextep{display:flex;align-items:center;gap:14px;margin:22px 0 0;padding:18px 20px;border-radius:20px;background:linear-gradient(135deg,#e6f0fa,#e3f4f6);border:2.5px solid #5b9bd0;text-decoration:none;color:var(--ink)}
+.nextep .ic{font-size:2em}
+.nextep b{display:block;font-size:1.1em;color:#2b6fa8}
+.nextep small{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="cover" id="top">
+  <div class="wrap">
+    <span class="badge">理財小知識</span>
+    <h1 class="rd" id="coverTitle" data-say="看懂利息：補償對方放棄花錢的代價。">看懂<em>利息</em><br>補償對方<wbr><span style="white-space:nowrap">「放棄花錢」</span>的代價</h1>
+    <p class="sub">不懂財經也能看懂：<br>借錢為什麼要多付一筆錢？</p>
+    <svg viewBox="0 0 640 300" aria-hidden="true">
+      <!-- 朋友 -->
+      <g transform="translate(130,0)">
+        <circle cx="0" cy="110" r="34" fill="#f6d2b5"/>
+        <path d="M-50 230 C-50 170 50 170 50 230Z" fill="#1f6f78"/>
+        <circle cx="-11" cy="106" r="4" fill="#22313a"/><circle cx="11" cy="106" r="4" fill="#22313a"/>
+        <path d="M-10 122 Q0 130 10 122" stroke="#22313a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <text x="0" y="262" font-size="22" font-weight="700" fill="#1f6f78" text-anchor="middle">朋友（借出錢）</text>
+      </g>
+      <!-- 你 -->
+      <g transform="translate(510,0)">
+        <circle cx="0" cy="110" r="34" fill="#f6d2b5"/>
+        <path d="M-50 230 C-50 170 50 170 50 230Z" fill="#e2674f"/>
+        <circle cx="-11" cy="106" r="4" fill="#22313a"/><circle cx="11" cy="106" r="4" fill="#22313a"/>
+        <path d="M-10 122 Q0 130 10 122" stroke="#22313a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <text x="0" y="262" font-size="22" font-weight="700" fill="#e2674f" text-anchor="middle">你（借錢的人）</text>
+      </g>
+      <!-- 借出：本金 -->
+      <path d="M200 100 L430 100" stroke="#3c8c5a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M418 88 L436 100 L418 112" stroke="#3c8c5a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="270" y="62" width="100" height="30" rx="6" fill="#7cc79a" stroke="#3c8c5a" stroke-width="3"/>
+      <text x="320" y="84" font-size="18" font-weight="900" fill="#1f4f33" text-anchor="middle">本金</text>
+      <!-- 還回：本金＋利息 -->
+      <path d="M440 190 L210 190" stroke="#a8740f" stroke-width="6" stroke-linecap="round"/>
+      <path d="M222 178 L204 190 L222 202" stroke="#a8740f" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="236" y="148" width="100" height="30" rx="6" fill="#7cc79a" stroke="#3c8c5a" stroke-width="3"/>
+      <text x="286" y="170" font-size="18" font-weight="900" fill="#1f4f33" text-anchor="middle">本金</text>
+      <text x="350" y="171" font-size="24" font-weight="900" fill="#5a3d05" text-anchor="middle">＋</text>
+      <rect x="366" y="148" width="64" height="30" rx="6" fill="#f2b84b" stroke="#a8740f" stroke-width="3"/>
+      <text x="398" y="170" font-size="18" font-weight="900" fill="#5a3d05" text-anchor="middle">利息</text>
+      <text x="320" y="230" font-size="17" fill="#5e6f78" text-anchor="middle">還錢時，多付的那一筆就是利息</text>
+    </svg>
+    <button class="bigbtn" onclick="playAll()">🔊 從頭開始朗讀</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- 使用說明（不朗讀） -->
+  <div class="guide">
+    <h2>📖 使用說明</h2>
+    <ol>
+      <li>按上方紅色的 <span class="key">🔊 從頭開始朗讀</span>，就會從第一章一路唸到最後。</li>
+      <li>每一章右上角都有 <span class="key">🔊 聽這一章</span>，只想聽某一章，按它就好。</li>
+      <li>用手指<b>點任何一段文字</b>，就會從那一段開始唸，畫面會跟著捲動。</li>
+      <li>畫面最下方是控制列：<span class="key">⏸ 暫停</span> <span class="key">▶ 繼續</span> <span class="key">⏹ 停止</span>，拉動 <span class="key">🐢 速度 🐇</span> 可調慢或調快。</li>
+      <li>字太小？按控制列的 <span class="key">字＋</span> <span class="key">字－</span> 調整大小。</li>
+      <li>覺得聲音太大聲？用控制列的 <span class="key">🔈 音量 🔊</span> 調小聲。</li>
+      <li>按了沒聲音？請確認手機<b>不是靜音</b>；如果聽不到，可以把音量稍微調大一點。用 LINE 打開沒聲音時，請點右上角改用<b>手機瀏覽器</b>開啟。</li>
+    </ol>
+  </div>
+
+  <button class="sos" onclick="showHelp()">
+    <span class="ic">🔇</span>
+    <span><b>按了朗讀沒有聲音？點這裡</b><small>三星、Android、iPhone、LINE 的解決方法</small></span>
+  </button>
+
+  <nav class="toc">
+    <a href="#c1"><b>第一章</b>利息為什麼難懂</a>
+    <a href="#c2"><b>第二章</b>金錢的使用權</a>
+    <a href="#c3"><b>第三章</b>借錢像租房子</a>
+    <a href="#c4"><b>第四章</b>只要還相同金額</a>
+    <a href="#c5"><b>第五章</b>擔心拿不回來</a>
+    <a href="#c6"><b>第六章</b>利率是價格標籤</a>
+    <a href="#c7"><b>第七章</b>一句話記住利息</a>
+  </nav>
+
+  <!-- 第一章 -->
+  <section class="chap" id="c1">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 1・第一章</div>
+        <h2 class="rd" data-say="第一章，為什麼利息讓人覺得抽象？">為什麼利息<br>讓人覺得抽象？</h2></div>
+      <button class="listen" onclick="playSection('c1')">🔊 聽這一章</button>
+    </div>
+    <p class="rd" data-say="很多人覺得金融商品很複雜，常常是被利息這兩個字搞糊塗了。">很多人覺得金融商品很複雜，常常是被<b>「利息」</b>這兩個字搞糊塗了。</p>
+    <h3><span class="dot"></span>股票：低買高賣，賺價差</h3>
+    <div class="fig">
+      <svg viewBox="0 0 640 230" aria-hidden="true">
+        <line x1="70" y1="190" x2="590" y2="190" stroke="#9bbcc1" stroke-width="3"/>
+        <polyline points="90,170 180,150 250,175 340,120 420,135 500,70 570,55" fill="none" stroke="#1f6f78" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="250" cy="175" r="12" fill="#3c8c5a"/>
+        <text x="250" y="215" font-size="20" font-weight="700" fill="#3c8c5a" text-anchor="middle">低價買進</text>
+        <circle cx="570" cy="55" r="12" fill="#e2674f"/>
+        <text x="540" y="35" font-size="20" font-weight="700" fill="#e2674f" text-anchor="middle">高價賣出</text>
+        <line x1="270" y1="175" x2="440" y2="175" stroke="#f2b84b" stroke-width="3" stroke-dasharray="6 6"/>
+        <line x1="440" y1="175" x2="440" y2="60" stroke="#f2b84b" stroke-width="4"/>
+        <text x="455" y="128" font-size="20" font-weight="900" fill="#a8740f">價差</text>
+        <text x="40" y="30" font-size="18" font-weight="700" fill="#5e6f78">股票價格</text>
+      </svg>
+    </div>
+    <p class="rd" data-say="買股票的道理很直覺：低價買進、高價賣出，賺的就是中間的價差。">買股票的道理很直覺：<b>低價買進、高價賣出</b>，賺的就是中間的價差。</p>
+    <h3><span class="dot"></span>外匯：匯率一變，錢就變少了</h3>
+    <p class="rd" data-say="外匯也是一樣的道理。假設出國前，匯率是一美元換三十二元台幣，你用三萬兩千元台幣，換了一千美元。">外匯也是一樣的道理。假設出國前，匯率是 <b>1 美元換 32 元台幣</b>，你用 3 萬 2 千元台幣換了 1,000 美元。</p>
+    <p class="rd" data-say="結果在國外一毛都沒花，原封不動帶回台灣。這時剛好碰上台幣升值，變成一美元只能換三十元台幣，銀行只退給你三萬元台幣。">結果在國外一毛都沒花，原封不動帶回台灣。這時剛好碰上台幣升值，變成 <b>1 美元只能換 30 元台幣</b>，銀行只退給你 3 萬元台幣。</p>
+    <div class="fig">
+      <svg viewBox="0 0 640 260" aria-hidden="true">
+        <!-- 出國前 -->
+        <text x="160" y="32" font-size="20" font-weight="900" fill="#1f6f78" text-anchor="middle">出國前</text>
+        <text x="160" y="58" font-size="16" fill="#5e6f78" text-anchor="middle">1 美元換 32 元台幣</text>
+        <rect x="70" y="76" width="180" height="50" rx="10" fill="#e2f3f4" stroke="#1f6f78" stroke-width="3"/>
+        <text x="160" y="109" font-size="20" font-weight="900" fill="#1f6f78" text-anchor="middle">台幣 32,000 元</text>
+        <path d="M160 134 L160 160" stroke="#1f6f78" stroke-width="5"/><path d="M150 152 L160 164 L170 152" stroke="#1f6f78" stroke-width="5" fill="none"/>
+        <rect x="70" y="170" width="180" height="50" rx="10" fill="#e4f4e8" stroke="#3c8c5a" stroke-width="3"/>
+        <text x="160" y="203" font-size="20" font-weight="900" fill="#2c6b44" text-anchor="middle">美元 1,000 元</text>
+        <!-- 回國後 -->
+        <text x="480" y="32" font-size="20" font-weight="900" fill="#e2674f" text-anchor="middle">回國後（台幣升值）</text>
+        <text x="480" y="58" font-size="16" fill="#5e6f78" text-anchor="middle">1 美元只能換 30 元台幣</text>
+        <rect x="390" y="76" width="180" height="50" rx="10" fill="#e4f4e8" stroke="#3c8c5a" stroke-width="3"/>
+        <text x="480" y="109" font-size="20" font-weight="900" fill="#2c6b44" text-anchor="middle">美元 1,000 元</text>
+        <path d="M480 134 L480 160" stroke="#e2674f" stroke-width="5"/><path d="M470 152 L480 164 L490 152" stroke="#e2674f" stroke-width="5" fill="none"/>
+        <rect x="390" y="170" width="180" height="50" rx="10" fill="#fde9e3" stroke="#e2674f" stroke-width="3"/>
+        <text x="480" y="203" font-size="20" font-weight="900" fill="#b4432c" text-anchor="middle">台幣 30,000 元</text>
+        <path d="M262 195 L378 195" stroke="#f2b84b" stroke-width="4" stroke-dasharray="7 6"/>
+        <text x="320" y="246" font-size="20" font-weight="900" fill="#b4432c" text-anchor="middle">台幣少了 2,000 元</text>
+      </svg>
+    </div>
+    <p class="rd" data-say="你手上的美元一張都沒少，卻在換回台幣的那一刻，少了兩千元。這就是匯率變動造成的虧損。">你手上的美元一張都沒少，卻在換回台幣的那一刻<b>少了 2,000 元</b>。這就是匯率變動造成的虧損。</p>
+    <div class="card tip rd" data-say="利息就不一樣了。它不像股票或外匯那樣，靠價格漲跌決定賺賠，看起來反而像從一筆錢裡，憑空多出另一筆錢，所以讓人覺得抽象又神秘。">
+      <h4>🤔 利息不一樣</h4>它不像股票或外匯那樣，靠價格漲跌決定賺賠，看起來反而像<b>「從一筆錢裡憑空多出另一筆錢」</b>，所以讓人覺得抽象又神秘。
+    </div>
+  </section>
+
+  <!-- 第二章 -->
+  <section class="chap" id="c2">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 2・第二章</div>
+        <h2 class="rd" data-say="第二章，從金錢的使用權來想。">從「金錢的使用權」來想</h2></div>
+      <button class="listen" onclick="playSection('c2')">🔊 聽這一章</button>
+    </div>
+    <p class="rd" data-say="其實利息一點都不難懂，只要從金錢的使用權去想就通了。">其實利息一點都不難懂，只要從<b>「金錢的使用權」</b>去想就通了。</p>
+    <p class="rd" data-say="想像你向朋友借了一筆錢。這筆錢本來在朋友的戶頭裡，他可以拿去吃一頓大餐、買一支想要很久的手錶，或是投資能幫他賺錢的東西。">想像你向朋友借了一筆錢。這筆錢本來在朋友的戶頭裡，他可以拿去吃一頓大餐、買一支想要很久的手錶，或是投資能幫他賺錢的東西。</p>
+    <div class="fig">
+      <svg viewBox="0 0 640 250" aria-hidden="true">
+        <text x="320" y="30" font-size="20" font-weight="900" fill="#1f6f78" text-anchor="middle">朋友本來可以用這筆錢……</text>
+        <g transform="translate(130,0)">
+          <circle cx="0" cy="110" r="56" fill="#fff4dc" stroke="#f2b84b" stroke-width="4"/>
+          <text x="0" y="128" font-size="52" text-anchor="middle">🍱</text>
+          <text x="0" y="200" font-size="20" font-weight="700" fill="#22313a" text-anchor="middle">吃一頓大餐</text>
+        </g>
+        <g transform="translate(320,0)">
+          <circle cx="0" cy="110" r="56" fill="#fff4dc" stroke="#f2b84b" stroke-width="4"/>
+          <text x="0" y="128" font-size="52" text-anchor="middle">⌚</text>
+          <text x="0" y="200" font-size="20" font-weight="700" fill="#22313a" text-anchor="middle">買一支手錶</text>
+        </g>
+        <g transform="translate(510,0)">
+          <circle cx="0" cy="110" r="56" fill="#fff4dc" stroke="#f2b84b" stroke-width="4"/>
+          <text x="0" y="128" font-size="52" text-anchor="middle">📈</text>
+          <text x="0" y="200" font-size="20" font-weight="700" fill="#22313a" text-anchor="middle">投資賺錢</text>
+        </g>
+        <text x="320" y="238" font-size="18" fill="#b4432c" font-weight="700" text-anchor="middle">借給你之後，這些都不能做了</text>
+      </svg>
+    </div>
+    <p class="rd" data-say="可是他一借給你，在約定還錢之前，就不能再用這筆錢了。花這筆錢的快樂和機會，都讓給了你。">可是他一借給你，在約定還錢之前，就<b>不能再用這筆錢了</b>。花這筆錢的快樂和機會，都讓給了你。</p>
+    <div class="card good rd" data-say="所以到了還款日，你不能只還當初借的本金，還要多付一筆錢，補償朋友在這段時間，放棄使用這筆錢。這筆多出來的補償，就是利息。">
+      <h4>💡 利息是什麼？</h4>所以到了還款日，你不能只還當初借的本金，還要多付一筆錢，補償朋友在這段時間<b>「放棄使用這筆錢」</b>。這筆多出來的補償，就是<b>利息</b>。
+    </div>
+  </section>
+
+  <!-- 第三章 -->
+  <section class="chap" id="c3">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 3・第三章</div>
+        <h2 class="rd" data-say="第三章，借錢其實很像租房子，只是全部都是錢。">借錢其實很像租房子<br>只是全部都是錢</h2></div>
+      <button class="listen" onclick="playSection('c3')">🔊 聽這一章</button>
+    </div>
+    <p class="rd" data-say="為什麼借錢比租房子、租車難懂？">為什麼借錢比租房子、租車難懂？</p>
+    <div class="fig">
+      <svg viewBox="0 0 640 250" aria-hidden="true">
+        <text x="160" y="32" font-size="21" font-weight="900" fill="#1f6f78" text-anchor="middle">租房子</text>
+        <g transform="translate(100,60)">
+          <path d="M0 50 L40 14 L80 50Z" fill="#1f6f78"/><rect x="10" y="50" width="60" height="50" fill="#e2f3f4" stroke="#1f6f78" stroke-width="3"/>
+          <rect x="32" y="70" width="16" height="30" fill="#1f6f78"/>
+          <text x="40" y="128" font-size="18" font-weight="700" fill="#1f6f78" text-anchor="middle">借來的：房子</text>
+        </g>
+        <g transform="translate(110,200)">
+          <rect x="0" y="0" width="100" height="34" rx="6" fill="#f2b84b"/>
+          <text x="50" y="24" font-size="18" font-weight="700" fill="#5a3d05" text-anchor="middle">代價：房租</text>
+        </g>
+        <text x="160" y="190" font-size="15" fill="#5e6f78" text-anchor="middle">兩樣東西完全不同</text>
+        <line x1="320" y1="20" x2="320" y2="240" stroke="#dcebec" stroke-width="3"/>
+        <text x="480" y="32" font-size="21" font-weight="900" fill="#e2674f" text-anchor="middle">借錢</text>
+        <g font-size="17" font-weight="700" text-anchor="middle">
+          <rect x="380" y="56" width="200" height="40" rx="8" fill="#7cc79a"/><text x="480" y="82" fill="#1f4f33">借出去的：錢</text>
+          <rect x="380" y="108" width="200" height="40" rx="8" fill="#7cc79a"/><text x="480" y="134" fill="#1f4f33">還回來的本金：錢</text>
+          <rect x="380" y="160" width="200" height="40" rx="8" fill="#f2b84b"/><text x="480" y="186" fill="#5a3d05">多付的利息：錢</text>
+        </g>
+        <text x="480" y="228" font-size="15" fill="#5e6f78" text-anchor="middle">全部都是錢，容易看花眼</text>
+      </svg>
+    </div>
+    <p class="rd" data-say="租房子的時候很清楚：房子是借來的東西，房租是付出的代價，兩樣東西完全不同。">租房子的時候很清楚：<b>房子</b>是借來的東西，<b>房租</b>是付出的代價，兩樣東西完全不同。</p>
+    <p class="rd" data-say="借錢就不一樣了：借出去的是錢，還回來的本金是錢，多付的利息也是錢。全部都是錢，混在一起算，自然容易看花眼。">借錢就不一樣了：借出去的是錢，還回來的本金是錢，多付的利息也是錢。<b>全部都是錢</b>，混在一起算，自然容易看花眼。</p>
+  </section>
+
+  <!-- 第四章 -->
+  <section class="chap" id="c4">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 4・第四章</div>
+        <h2 class="rd" data-say="第四章，借錢的特別之處：只要還相同金額。">借錢的特別之處<br>只要還相同金額</h2></div>
+      <button class="listen" onclick="playSection('c4')">🔊 聽這一章</button>
+    </div>
+    <p class="rd" data-say="借錢還有一個很特別的地方。">借錢還有一個很特別的地方。</p>
+    <div class="fig">
+      <svg viewBox="0 0 640 260" aria-hidden="true">
+        <text x="160" y="32" font-size="21" font-weight="900" fill="#1f6f78" text-anchor="middle">借車子</text>
+        <g transform="translate(160,110)">
+          <rect x="-80" y="-10" width="160" height="44" rx="14" fill="#5b9bd0"/>
+          <path d="M-50 -10 L-30 -40 L30 -40 L50 -10Z" fill="#5b9bd0"/>
+          <rect x="-24" y="-34" width="48" height="22" rx="4" fill="#e6f0fa"/>
+          <circle cx="-46" cy="36" r="15" fill="#22313a"/><circle cx="46" cy="36" r="15" fill="#22313a"/>
+          <text x="0" y="20" font-size="18" font-weight="900" fill="#fff" text-anchor="middle">ABC-123</text>
+        </g>
+        <text x="160" y="190" font-size="18" font-weight="700" fill="#22313a" text-anchor="middle">一定要還</text>
+        <text x="160" y="216" font-size="18" font-weight="700" fill="#2b6fa8" text-anchor="middle">「原本那一台車」</text>
+        <line x1="320" y1="20" x2="320" y2="240" stroke="#dcebec" stroke-width="3"/>
+        <text x="480" y="32" font-size="21" font-weight="900" fill="#e2674f" text-anchor="middle">借錢</text>
+        <g font-size="15" font-weight="700" text-anchor="middle">
+          <rect x="370" y="56" width="96" height="46" rx="6" fill="#7cc79a" stroke="#3c8c5a" stroke-width="3"/>
+          <text x="418" y="76" fill="#1f4f33">1000元</text><text x="418" y="95" fill="#1f4f33" font-size="12">編號 A001</text>
+          <rect x="494" y="56" width="96" height="46" rx="6" fill="#7cc79a" stroke="#3c8c5a" stroke-width="3"/>
+          <text x="542" y="76" fill="#1f4f33">1000元</text><text x="542" y="95" fill="#1f4f33" font-size="12">編號 Z999</text>
+        </g>
+        <text x="418" y="124" font-size="15" fill="#5e6f78" text-anchor="middle">借來的</text>
+        <text x="542" y="124" font-size="15" fill="#5e6f78" text-anchor="middle">還回去的</text>
+        <text x="480" y="160" font-size="26" font-weight="900" fill="#3c8c5a" text-anchor="middle">＝</text>
+        <text x="480" y="190" font-size="18" font-weight="700" fill="#22313a" text-anchor="middle">不用是同一張鈔票</text>
+        <text x="480" y="216" font-size="18" font-weight="700" fill="#e2674f" text-anchor="middle">只要「金額相同」</text>
+      </svg>
+    </div>
+    <p class="rd" data-say="向別人借車子或光碟，歸還時必須還原本那一台車，或原本那一片光碟。">向別人借車子或光碟，歸還時必須還<b>「原本那一台車」</b>或<b>「原本那一片光碟」</b>。</p>
+    <p class="rd" data-say="借錢就不用把當初那幾張一模一樣的紙鈔找回來，只要還相同金額的錢就可以了。">借錢就不用把當初那幾張一模一樣的紙鈔找回來，只要還<b>「相同金額」</b>的錢就可以了。</p>
+    <div class="card tip rd" data-say="這種只要還回等值金額的借貸，法律上叫做消費借貸。">
+      <h4>📘 小知識</h4>這種只要還回等值金額的借貸，法律上叫做<b>「消費借貸」</b>。
+    </div>
+  </section>
+
+  <!-- 第五章 -->
+  <section class="chap" id="c5">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 5・第五章</div>
+        <h2 class="rd" data-say="第五章，利息也是擔心拿不回來的代價。">利息也是<br>「擔心拿不回來」的代價</h2></div>
+      <button class="listen" onclick="playSection('c5')">🔊 聽這一章</button>
+    </div>
+    <p class="rd" data-say="朋友把錢借給你，除了放棄這段時間花錢的機會，還要擔心一件事：這筆錢會不會拿不回來？">朋友把錢借給你，除了放棄這段時間花錢的機會，還要擔心一件事：<b>這筆錢會不會拿不回來？</b></p>
+    <p class="rd" data-say="如果借錢的人很守信用，或是有房子可以當作擔保，借出去的錢比較安全，利息就可以收少一點。">如果借錢的人很守信用，或是有房子可以當作擔保，借出去的錢比較安全，<b>利息就可以收少一點</b>。</p>
+    <p class="rd" data-say="如果借錢的人沒有東西可以擔保，錢拿不回來的風險比較大，利息就會收多一點，用來補償這份風險。">如果借錢的人沒有東西可以擔保，錢拿不回來的風險比較大，<b>利息就會收多一點</b>，用來補償這份風險。</p>
+    <div class="fig">
+      <svg viewBox="0 0 640 270" aria-hidden="true">
+        <line x1="60" y1="220" x2="590" y2="220" stroke="#9bbcc1" stroke-width="3"/>
+        <!-- 房屋貸款 -->
+        <g transform="translate(190,0)">
+          <path d="M-50 70 L0 30 L50 70Z" fill="#3c8c5a"/>
+          <rect x="-40" y="70" width="80" height="56" fill="#e4f4e8" stroke="#3c8c5a" stroke-width="3"/>
+          <rect x="-10" y="92" width="20" height="34" fill="#3c8c5a"/>
+          <text x="0" y="150" font-size="16" font-weight="700" fill="#2c6b44" text-anchor="middle">有房子當作擔保</text>
+          <rect x="-40" y="180" width="80" height="40" rx="4" fill="#7cc79a"/>
+          <text x="0" y="206" font-size="17" font-weight="900" fill="#1f4f33" text-anchor="middle">利息低</text>
+          <text x="0" y="252" font-size="20" font-weight="900" fill="#2c6b44" text-anchor="middle">房屋貸款</text>
+        </g>
+        <!-- 信用卡 -->
+        <g transform="translate(450,0)">
+          <rect x="-48" y="34" width="96" height="62" rx="8" fill="#e6f0fa" stroke="#2b6fa8" stroke-width="3"/>
+          <rect x="-48" y="48" width="96" height="12" fill="#2b6fa8"/>
+          <text x="0" y="88" font-size="13" font-weight="700" fill="#2b6fa8" text-anchor="middle">信用卡</text>
+          <text x="0" y="122" font-size="16" font-weight="700" fill="#b4432c" text-anchor="middle">沒有東西擔保</text>
+          <rect x="-40" y="135" width="80" height="85" rx="4" fill="#e2674f"/>
+          <text x="0" y="184" font-size="17" font-weight="900" fill="#fff" text-anchor="middle">利息高</text>
+          <text x="0" y="252" font-size="20" font-weight="900" fill="#b4432c" text-anchor="middle">信用卡循環利息</text>
+        </g>
+      </svg>
+    </div>
+    <p class="rd" data-say="這就是為什麼房屋貸款的利息比較低，信用卡的循環利息卻高很多。房屋貸款有房子當作擔保，信用卡沒有。">這就是為什麼<b>房屋貸款</b>的利息比較低，<b>信用卡的循環利息</b>卻高很多。房屋貸款有房子當作擔保，信用卡沒有。</p>
+  </section>
+
+  <!-- 第六章 -->
+  <section class="chap" id="c6">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 6・第六章</div>
+        <h2 class="rd" data-say="第六章，利率：利息的價格標籤。">利率<br>利息的「價格標籤」</h2></div>
+      <button class="listen" onclick="playSection('c6')">🔊 聽這一章</button>
+    </div>
+    <p class="rd" data-say="知道利息是什麼之後，利率就很好懂了。利率是用來表示利息多寡的方法，通常說的是：借一百元，一年要多付幾元。">知道利息是什麼之後，<b>「利率」</b>就很好懂了。利率是用來表示利息多寡的方法，通常說的是<b>「借 100 元，一年要多付幾元」</b>。</p>
+    <div class="fig">
+      <svg viewBox="0 0 640 240" aria-hidden="true">
+        <line x1="60" y1="190" x2="590" y2="190" stroke="#9bbcc1" stroke-width="3"/>
+        <g transform="translate(180,0)">
+          <rect x="-50" y="80" width="100" height="110" rx="6" fill="#7cc79a"/>
+          <text x="0" y="142" font-size="22" font-weight="900" fill="#1f4f33" text-anchor="middle">100 元</text>
+          <text x="0" y="220" font-size="19" font-weight="700" fill="#22313a" text-anchor="middle">今天借</text>
+        </g>
+        <path d="M260 130 L380 130" stroke="#1f6f78" stroke-width="5"/><path d="M368 118 L384 130 L368 142" stroke="#1f6f78" stroke-width="5" fill="none"/>
+        <text x="320" y="116" font-size="18" font-weight="700" fill="#1f6f78" text-anchor="middle">過了一年</text>
+        <g transform="translate(460,0)">
+          <rect x="-50" y="80" width="100" height="110" rx="6" fill="#7cc79a"/>
+          <text x="0" y="142" font-size="22" font-weight="900" fill="#1f4f33" text-anchor="middle">100 元</text>
+          <rect x="-50" y="56" width="100" height="24" rx="4" fill="#f2b84b"/>
+          <text x="0" y="74" font-size="17" font-weight="900" fill="#5a3d05" text-anchor="middle">＋2 元利息</text>
+          <text x="0" y="220" font-size="19" font-weight="700" fill="#22313a" text-anchor="middle">一年後還 102 元</text>
+        </g>
+        <text x="320" y="40" font-size="22" font-weight="900" fill="#a8740f" text-anchor="middle">年利率 2%</text>
+      </svg>
+    </div>
+    <p class="rd" data-say="例如借一百元，一年後要多付兩元利息，年利率就是百分之二。">例如借 100 元，一年後要多付 2 元利息，<b>年利率就是 2%</b>。</p>
+    <div class="formula rd" data-say="借一萬元的話，一年的利息，就是一萬元乘以百分之二，也就是兩百元。">
+      <div class="f">借 10,000 元，年利率 2%</div>
+      <div class="f">一年的利息 ＝ 10,000 × 2% ＝ <span class="num">200 元</span></div>
+    </div>
+    <div class="three two">
+      <div class="card warn rd" data-say="所以新聞說利率上升，意思就是借錢的代價變貴了。">
+        <h4>📈 利率上升</h4>借錢的代價<b>變貴</b>了。
+      </div>
+      <div class="card good rd" data-say="利率下降，就是借錢的代價變便宜了。">
+        <h4>📉 利率下降</h4>借錢的代價<b>變便宜</b>了。
+      </div>
+    </div>
+  </section>
+
+  <!-- 第七章 -->
+  <section class="chap" id="c7">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 7・第七章</div>
+        <h2 class="rd" data-say="第七章，一句話記住利息。">一句話記住利息</h2></div>
+      <button class="listen" onclick="playSection('c7')">🔊 聽這一章</button>
+    </div>
+    <div class="summary rd" data-say="下次看到利率、債券或貸款的財經新聞，只要在心裡把利息，翻譯成補償對方放棄花錢享受的代價，複雜的金融運作，就會變得親切又好懂了。謝謝收聽。">
+      <div class="tt">🌟 小結</div>
+      <p>下次看到利率、債券或貸款的財經新聞，只要在心裡把<b>「利息」</b>翻譯成：</p>
+      <p style="text-align:center;font-size:1.15em;font-weight:900;color:#9a6a0c">補償對方放棄花錢享受的代價</p>
+      <p>複雜的金融運作，就會變得親切又好懂了。</p>
+    </div>
+    <div class="end">📌 本刊為金融知識科普整理，僅供學習參考，不構成任何投資建議。</div>
+  </section>
+
+  <p style="text-align:center;margin:30px 0"><a href="#top" style="color:var(--teal)">⬆ 回到首頁</a>　<a href="index.html" style="color:var(--teal)">📚 理財小知識目錄</a></p>
+</div>
+
+<!-- ===================== 播放控制列 ===================== -->
+<div class="player">
+  <div class="row">
+    <button class="pbtn main" id="btnPlay" onclick="togglePause()">▶ 朗讀</button>
+    <button class="pbtn" id="btnStop" onclick="stopAll()" disabled>⏹ 停止</button>
+    <button class="pbtn help" onclick="showHelp()">🔇 沒聲音？</button>
+    <div class="speed">🐢<input type="range" id="rate" min="0.6" max="1.4" step="0.1" value="0.9">🐇 <span id="rateTxt">0.9</span></div>
+    <button class="pbtn" onclick="fontSize(-1)">字－</button><button class="pbtn" onclick="fontSize(1)">字＋</button>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <label class="speed">🗣️ 聲音 <select id="voiceSel"><option>自動選擇</option></select></label>
+    <div class="speed">🔈<input type="range" id="vol" min="0.3" max="1" step="0.1" value="0.9">🔊</div>
+  </div>
+  <div class="status" id="status">點任何一段文字，就會從那裡開始唸</div>
+</div>
+
+<script>
+/* 備用：萬一共用的 speak.js 沒有載入（例如直接傳檔案給別人），用最簡單的方式朗讀 */
+if (!window.Speak) (function(){
+  const sy = window.speechSynthesis; let list = [], i = 0, on = false, pz = false, o = {}, rate = 0.9, vol = 0.9, gen = 0;
+  const st = [], ch = [];
+  const fire = (a, x) => a.forEach(f => { try { f(x); } catch(e){} });
+  function next(){
+    if (!on) return;
+    if (i >= list.length){ on = false; fire(ch); fire(st, ''); o.onDone && o.onDone(); return; }
+    const it = list[i], my = ++gen;
+    o.onItem && o.onItem(it, i);
+    const u = new SpeechSynthesisUtterance(String(it.text || it).replace(/[「」（）()]/g, '，'));
+    u.lang = 'zh-TW'; u.rate = rate; u.volume = vol;
+    u.onend = u.onerror = () => { if (my === gen && on){ i++; setTimeout(next, 200); } };
+    window._u = u; sy.speak(u);
+  }
+  window.Speak = {
+    play(l, s, opts){ if (!sy) { alert('這個瀏覽器不能朗讀，請用 Chrome 或 Safari 開啟。'); return; } list = l; i = s || 0; o = opts || {}; on = true; pz = false; gen++; sy.cancel(); fire(ch); next(); },
+    stop(){ on = false; pz = false; gen++; sy && sy.cancel(); fire(ch); fire(st, ''); },
+    pause(){ if (!on) return; on = false; pz = true; gen++; sy.cancel(); fire(ch); },
+    resume(){ if (!pz) return; on = true; pz = false; fire(ch); next(); },
+    isPlaying: () => on, isPaused: () => pz,
+    setRate(r){ rate = r; }, setVolume(v){ vol = v; },
+    onStatus(f){ st.push(f); }, onChange(f){ ch.push(f); }, onVoices(){},
+    setVoice(){}, showHelp(){ alert('沒有聲音時：請用 Chrome（Android）或 Safari（iPhone）開啟，並把媒體音量調大。'); }
+  };
+})();
+</script>
+<script>
+/* ===== 本頁的朗讀控制（聲音引擎在共用的 speak.js） ===== */
+const blocks = Array.from(document.querySelectorAll('.rd'));
+// 首頁朗讀順序：先唸標題，再唸祝福經文
+(function(){ const t = document.getElementById('coverTitle'); blocks.splice(blocks.indexOf(t), 1); blocks.unshift(t); })();
+
+function setStatus(t){ document.getElementById('status').textContent = t || '點任何一段文字，就會從那裡開始唸'; }
+function updateButtons(){
+  const inGap = !!gapTimer, gapPaused = !gapTimer && !!gapNext;
+  document.getElementById('btnPlay').textContent = (Speak.isPlaying() || inGap) ? '⏸ 暫停' : ((Speak.isPaused() || gapPaused) ? '▶ 繼續' : '▶ 朗讀');
+  document.getElementById('btnStop').disabled = !Speak.isPlaying() && !Speak.isPaused() && !gapNext;
+}
+function inView(el){ const r = el.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 220; }
+function items(els){ return els.map(el => ({ text: el.dataset.say || el.innerText, el })); }
+/* 唸完標題後，停 2 秒再唸經文 */
+let gapTimer = null, gapNext = null;
+function clearGap(){ clearTimeout(gapTimer); gapTimer = null; gapNext = null; }
+function playRange(list, start, onDone){
+  Speak.play(list, start, {
+    onItem: it => { if (it.el && !inView(it.el)) it.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
+    onDone: onDone || (() => setStatus('朗讀完畢，謝謝收聽'))
+  });
+}
+function startList(els, i){
+  clearGap(); i = i || 0;
+  const list = items(els);
+  const t = list.findIndex(x => x.el && x.el.id === 'coverTitle');
+  if (t >= i && t < list.length - 1){
+    playRange(list.slice(0, t + 1), i, () => {
+      gapNext = () => { clearGap(); playRange(list, t + 1); };
+      gapTimer = setTimeout(gapNext, 2000);
+      setStatus('…'); updateButtons();
+    });
+  } else playRange(list, i);
+}
+function playAll(){ startList(blocks, 0); }
+function playSection(id){ startList(Array.from(document.getElementById(id).querySelectorAll('.rd')), 0); }
+function playFrom(el){ startList(blocks, blocks.indexOf(el)); }
+function togglePause(){
+  if (gapTimer){ clearTimeout(gapTimer); gapTimer = null; updateButtons(); return; }
+  if (gapNext && !Speak.isPlaying()){ gapNext(); return; }
+  if (Speak.isPlaying()) Speak.pause();
+  else if (Speak.isPaused()) Speak.resume();
+  else playAll();
+}
+function stopAll(){ clearGap(); Speak.stop(); updateButtons(); }
+function showHelp(){ Speak.showHelp(); }
+
+Speak.onStatus(setStatus);
+Speak.onChange(updateButtons);
+blocks.forEach(el => el.addEventListener('click', e => { if (!e.target.closest('button,a')) playFrom(el); }));
+
+const rateEl = document.getElementById('rate');
+rateEl.addEventListener('input', () => { document.getElementById('rateTxt').textContent = parseFloat(rateEl.value).toFixed(1); });
+rateEl.addEventListener('change', () => Speak.setRate(parseFloat(rateEl.value)));
+document.getElementById('vol').addEventListener('change', e => Speak.setVolume(parseFloat(e.target.value)));
+const sel = document.getElementById('voiceSel');
+Speak.onVoices(list => {
+  sel.innerHTML = list.length ? '' : '<option>手機預設</option>';
+  list.forEach(v => { const o = document.createElement('option'); o.value = v.index; o.textContent = v.label; o.selected = v.selected; sel.appendChild(o); });
+});
+sel.addEventListener('change', e => Speak.setVoice(parseInt(e.target.value, 10)));
+
+let fs = 21;
+function fontSize(d){ fs = Math.min(30, Math.max(17, fs + d*2)); document.documentElement.style.setProperty('--fs', fs + 'px'); }
+</script>
+</body>
+</html>
